@@ -39,6 +39,31 @@ So the app is built around one fast logging system. Each area is a set of
 categories plus its own reports. Logging must take about 3 seconds: one-tap
 buttons for frequent things (water, tea) and a quick-add box.
 
+## Direction: a talking assistant, Jarvis-style (proposed 2026-12-18)
+
+I want it to feel like Jarvis from Iron Man, not like a plain tracker app. In
+practice that means:
+
+1. **Talk to it, it talks back.** Voice or text, in normal sentences. "How much
+   did I spend on tea this month?" gives a spoken answer.
+2. **It knows everything I log** and can answer any question about it.
+3. **It speaks up first:** morning briefing, "mileage dropped 8% this month",
+   "oil change due in 200 km", "client payment pending 10 days", "no water
+   logged since 2 pm", sent as phone notifications.
+4. **It does things:** logs entries, sets reminders, later drafts emails and
+   looks things up.
+
+What this changes: the chat and voice become the main way to use the app (not
+module 8 at the end). Dashboards stay for charts and history.
+
+Limits:
+- Voice is push-to-talk (tap the mic). A web app on the phone cannot listen in
+  the background, so no always-on wake word.
+- The app gets its own name, since the repo is public and "JARVIS" belongs to
+  Marvel.
+- The "brain" (language model) is the one part that is not free. See open
+  questions.
+
 ## Full feature list
 
 ### 1. Money
@@ -113,9 +138,19 @@ Not yet confirmed. See open questions.
 
 ## Open questions
 
-1. Phone: Android or iPhone? Decides what can be automatic (bank SMS for
+1. **Which brain?** (asked 2026-12-18, not answered yet)
+   - A. Paid language API: best understanding of Tamil-English mixed and casual
+     messages, smartest answers; roughly ₹200–800 a month depending on use.
+     (Recommended.)
+   - B. Free tier, for example Google Gemini free plan: ₹0, daily limits, data
+     may be used for training.
+   - C. Model running on the Mac: free and private, slower, less smart, only
+     works while the Mac is on.
+2. Phone: Android or iPhone? Decides what can be automatic (bank SMS for
    payments, steps and workouts) versus logged by hand.
-2. Is the v1 scope and build order above OK?
-3. Project name (the repo is still called ProjectDummy).
-4. Tech stack details (framework, database, auth) to be proposed after the
+3. Is the v1 scope and build order OK, now that voice and chat move to the
+   center?
+4. Project name (the repo is still called ProjectDummy; the app needs its own
+   name instead of "JARVIS").
+5. Tech stack details (framework, database, auth) to be proposed after the
    questions above are answered.
